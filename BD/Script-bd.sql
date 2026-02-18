@@ -250,3 +250,20 @@ WHERE email = 'poliana.bonetti@aluno.senai.br';
 UPDATE Estoque
 SET qtd_atual_estoque = 1
 WHERE qtd_atual_estoque = 0;
+
+-- Exercicio 5
+-- 1
+DELETE FROM Livros
+WHERE id_livro = 10;
+
+-- 2
+DELETE FROM Livros
+WHERE id_livro = 2;
+
+-- 3 
+DELETE FROM Usuarios
+WHERE id_usuario = 1;
+
+-- 4
+DELETE FROM Log_movimentacao_estoque
+WHERE tipo = 'Ajuste';
