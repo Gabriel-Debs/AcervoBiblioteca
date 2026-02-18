@@ -199,6 +199,7 @@ VALUES (9, '2026-01-15', "Entrada", 2, 9, 9);
 INSERT INTO Log_movimentacao_estoque(id_movimentacao, data_movimentacao, tipo, quantidade, id_livro, id_usuario)
 VALUES (10, '2026-01-25', "Saída", 1, 10, 10);
 
+-- Exercicio 3
 -- 1
 SELECT CONCAT(nome, ' ', sobrenome) AS nome_sobrenome, email FROM Usuarios
 ORDER BY nome ASC;
@@ -226,3 +227,26 @@ FROM Livros l
 INNER JOIN Estoque e ON l.id_livro = e.id_livro
 WHERE e.qtd_atual_estoque < 5;
 INSERT INTO Estoque (id_livro, qtd_atual_estoque) VALUES (11, 3);
+
+-- Exercicio 4
+-- 1 
+UPDATE Usuarios
+SET 
+    nome = 'Ana',
+    sobrenome = 'Silva Souza'
+WHERE id_usuario = 8;
+
+-- 2
+UPDATE Estoque
+SET qtd_atual_estoque = qtd_atual_estoque + 10
+WHERE id_livro = 6;
+
+-- 3
+UPDATE Usuarios
+SET senha = 123456
+WHERE email = 'poliana.bonetti@aluno.senai.br';
+
+-- 4
+UPDATE Estoque
+SET qtd_atual_estoque = 1
+WHERE qtd_atual_estoque = 0;
