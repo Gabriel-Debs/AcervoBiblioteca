@@ -198,3 +198,31 @@ VALUES (9, '2026-01-15', "Entrada", 2, 9, 9);
 
 INSERT INTO Log_movimentacao_estoque(id_movimentacao, data_movimentacao, tipo, quantidade, id_livro, id_usuario)
 VALUES (10, '2026-01-25', "Saída", 1, 10, 10);
+
+-- 1
+SELECT CONCAT(nome, ' ', sobrenome) AS nome_sobrenome, email FROM Usuarios
+ORDER BY nome ASC;
+
+-- 2
+SELECT L.titulo, E.qtd_atual_estoque FROM Livros L
+INNER JOIN Estoque E ON L.id_livro = E.id_livro
+ORDER BY L.titulo ASC;
+
+-- 3
+SELECT 
+    u.nome AS Usuarios,
+    l.titulo AS Livro,
+    log.quantidade,
+    log.tipo AS movimentacao
+FROM Log_movimentacao_estoque AS log
+INNER JOIN Usuarios AS u ON log.id_usuario = u.id_usuario
+INNER JOIN Livros AS l ON log.id_livro = l.id_livro;
+    
+-- 4
+SELECT 
+    l.titulo, 
+    e.qtd_atual_estoque
+FROM Livros l
+INNER JOIN Estoque e ON l.id_livro = e.id_livro
+WHERE e.qtd_atual_estoque < 5;
+INSERT INTO Estoque (id_livro, qtd_atual_estoque) VALUES (11, 3);
