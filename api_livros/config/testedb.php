@@ -11,5 +11,4 @@ try{
     echo "Erro: Algo deu errado na tentaiva de conexão.";
 }
 
-
 ?>
