@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Acervo Bibliotecário</title>
+</head>
+<body>
+    <h1>Faça o Login</h1>
+
+    <form id="FormLogin">
+        <div class="form-container">
+            <input type="text" placeholder="E-mail" id="email">
+            <br><br>
+            <input type="password" placeholder="senha" id="senha">
+            <br><br>
+            <button type="submit">Entrar</button>
+            <br><br>
+            <p id="Mensagem"></p>
+        </div>
+    </form>
+
+    <script>
+        const API_BASE ='http://localhost/ProjetoGestaoAcervoBibliotecario/api_livros';
+
+        function getFormData(){
+            return{
+                email: document.getElementById('email').value,
+                senha: document.getElementById('senha').value
+            };
+        }
+
+        async function Login(user){
+        const resposta = await fetch(`${API_BASE}/login`, {
+            method: 'POST',
+            headers:{ 'Content-Type': 'application/json' },
+            body: JSON.stringify(user)
+        });
+
+        const textoBruto = await resposta.text();
+        try {
+            return JSON.parse(textoBruto); // Tenta converter para JSON
+        } catch (e) {
+            console.error("Erro do PHP recebido:", textoBruto); // Mostra o erro real no Console (F12)
+            throw new Error("O servidor retornou um erro inválido. Verifique o console do navegador.");
+        }
+    }
+
+        async function handleFormSubmit(event){
+            event.preventDefault(); //previnir comportamento padrao do formulario
+            const msg = document.getElementById('Mensagem');
+            const user = getFormData();
+            //checkpoint - validar coleta de dados do usuario
+            console.log(user);
+
+            try{
+                const resultado = await Login(user);
+                //checkpoint 
+                console.log(resultado);
+                if(resultado){
+                    window.location.href = "principal.html";
+                }
+            }catch(erro){
+                msg.textContent = erro.message; // CORREÇÃO: Exibir a mensagem do erro
+                msg.style.color = "red";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () =>{
+            document.getElementById('FormLogin').addEventListener('submit', handleFormSubmit);
+        });
+    </script>
+</body>
+</html>
